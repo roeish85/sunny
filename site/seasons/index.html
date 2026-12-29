@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>עונות השנה עם סאני</title>
+<meta name="description" content="עונות השנה: שיר, משחק ודף צביעה. מתוך ערוץ סאני ביוטיוב.">
+<link rel="icon" href="logo.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1b2a5c;--sky:#bfe8ff;--sun:#ffd23e;--grass:#5fbf4a;--pink:#e63e8c;--white:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Rubik,sans-serif;line-height:1.1;margin:0;font-weight:700}
+h2{font-size:clamp(30px,4.6vw,44px)}h3{font-size:23px}p{margin:0}
+img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.w{max-width:1160px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 24px;border-radius:99px;background:var(--pink);color:#fff;font:600 19px Fredoka,Rubik,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.b{background:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sun);padding:8px max(5vw,16px)}
+header .w{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap}
+header img{width:62px}header nav{display:flex;flex-wrap:wrap;gap:0 18px}
+header a{color:var(--ink);font:600 18px/44px Fredoka,Rubik,sans-serif;text-decoration:none}header a:hover{text-decoration:underline}
+.hero{background:linear-gradient(90deg,#ffc9e2,#cfe4ff 45%,#ffe3a6)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,54px)}.hero p{font-size:19px;margin:14px 0 22px}
+.vid{position:relative;display:block;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 12px 0 #e59bc0}
+.vid svg{position:absolute;inset:0;margin:auto;width:20%;top:12%}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.vid{order:-1}}
+</style>
+<header><div class="w"><a href="../index.html" aria-label="לעמוד הראשי של סאני"><img src="logo.webp" alt="סאני" width="62" height="58"></a><nav aria-label="ראשי"><a href="#song">השיר</a><a href="#game">משחק</a><a href="#color">דף צביעה</a><a href="#words">מילים ותנועות</a><a href="#gan">לגננות ולהורים</a></nav></div></header>
+<section class="band hero" id="song"><div class="w">
+<div><h1>בכל עונה יש משהו שמרגש</h1><p>שיר, משחק ודף צביעה על סתיו, חורף, אביב וקיץ, עם סאני, רומי והחברים. לגילאי שנה עד חמש, יחד עם ההורים או הגננת.</p>
+<div class="row"><a class="btn" href="https://www.youtube.com/watch?v=SuUSIe-au2c">לצפייה בשיר</a><a class="btn b" href="#game">למשחק</a></div></div>
+<a class="vid" href="https://www.youtube.com/watch?v=SuUSIe-au2c" aria-label="לצפייה בסרטון עונות השנה ביוטיוב"><img src="video.jpg" alt="סאני במעיל בשלג, רומי בבגד ים, הקואלה והארנבת" width="1280" height="720"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#e63e8c" stroke="#fff" stroke-width="6"/><path d="M40 29L73 50L40 71Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></a>
+</div></section>
+<style>
+.gm{background:#7db8ff;padding-top:36px}.gm .top{justify-content:space-between;margin-bottom:16px}
+#stage{position:relative;height:clamp(500px,64vw,680px);border-radius:28px;overflow:hidden;border:6px solid #fff;background:#8fd6ff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#sc{position:absolute;inset:0;width:100%;height:100%}
+#cap{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 150px);background:#fff;border-radius:20px;padding:6px 20px;font:600 clamp(20px,3vw,30px)/1.4 Rubik,Arial,sans-serif;text-align:center;z-index:3}
+#act{position:absolute;bottom:24px;left:50%;margin-left:-62px;width:124px;height:124px;border-radius:50%;border:6px solid #fff;background:var(--sun);cursor:pointer;padding:14px;animation:pul 1.3s ease-in-out infinite;z-index:3}
+#act svg,.it svg{width:100%;height:100%;display:block}
+#snd{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:0;background:#fff;padding:12px;cursor:pointer;z-index:4}#snd svg{width:28px;height:28px}
+.ch{transform-box:fill-box;transform-origin:50% 100%}.dance .ch{animation:hop .5s ease-in-out infinite alternate}.dance .ch.o{animation-delay:.25s}
+.pt{transform-box:fill-box;animation:fall 3.4s linear infinite}
+@media(max-width:600px){#cap{font-size:19px;padding:5px 14px;max-width:calc(100% - 144px)}}
+@keyframes pul{50%{transform:scale(1.1)}}
+@keyframes hop{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-24px) rotate(3deg)}}
+@keyframes fall{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(50px,720px) rotate(400deg)}}
+.bg{opacity:0;transition:opacity 1s}.bg.on{opacity:1}
+.ac{opacity:0;transform-box:fill-box;transform-origin:50% 50%;transform:translateY(60px) scale(.4);transition:transform .55s cubic-bezier(.3,1.6,.5,1),opacity .25s}.ac.on{opacity:1;transform:none}
+#a0.fly{transform:translate(-330px,-260px) rotate(-200deg);opacity:0;transition:transform 1.9s ease-in,opacity .5s 1.4s}
+.lf{transform-box:fill-box;animation:fall 5s linear infinite}.rn{animation:rn .8s linear infinite}@keyframes rn{from{transform:translateY(-40px)}to{transform:translateY(560px)}}
+.bf{transform-box:fill-box;transform-origin:50% 50%;animation:bf .3s ease-in-out infinite alternate}@keyframes bf{to{transform:scaleX(.6)}}
+#pick{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:clamp(8px,2.4vw,24px);z-index:3}
+.it{width:clamp(92px,13vw,128px);height:clamp(92px,13vw,128px);border-radius:26px;border:5px solid #fff;background:#fff4c9;padding:9px;cursor:pointer;transition:transform .2s}.it.no{animation:sh .4s}.it.hint{animation:pul 1s infinite;background:var(--sun)}.it.yes{transform:scale(1.15);background:#c6f5b0}
+@keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#quiz{position:absolute;inset:0;z-index:2;background:#7a4fc0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:76px 16px 16px}
+#rid{width:clamp(96px,15vw,140px);height:clamp(96px,15vw,140px);margin:auto;background:#fff;border-radius:50%;padding:16px}#rid svg{width:100%;height:100%}
+#win{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px;width:100%;margin:auto;height:100%}
+.wn{position:relative;border:6px solid #fff;border-radius:22px;overflow:hidden;padding:0;cursor:pointer;background:#fff;transition:transform .25s}.wn svg{position:absolute;inset:0;width:100%;height:100%}.wn b{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:14px;padding:1px 16px;font:600 23px/1.5 Rubik,Arial,sans-serif}
+.wn.no{animation:sh .4s}.wn.hint{border-color:var(--sun);animation:pul2 1s infinite}.wn.yes{border-color:#7be04f;transform:scale(1.05);z-index:1}@keyframes pul2{50%{transform:scale(1.04)}}
+</style>
+<section class="band gm" id="game"><div class="w">
+<div class="row top"><h2>מלבישים את סאני</h2><p style="font-weight:500">בוחרים מה מתאים לכל עונה, ואז פותרים את החידות מהשיר</p></div>
+<div id="stage"><svg id="sc" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMax slice" role="group" aria-label="מלבישים את סאני"></svg>
+<div id="cap" role="status">בּוֹאוּ נְטַיֵּל בְּכָל הַשָּׁנָה!</div><button id="snd" type="button" aria-label="קול פועל" aria-pressed="true"></button><div id="pick" hidden></div><div id="quiz" hidden><div id="rid"></div><div id="win"></div></div><button id="act" type="button" aria-label="להתחיל לשחק"></button>
+</div></div></section>
+<style>
+.col{background:#fff}
+.col .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center}
+.col{overflow:hidden}.col .pg{border:3px solid var(--ink);border-radius:12px;max-width:430px;width:100%;margin:auto;transform:rotate(-2deg);box-shadow:-12px 12px 0 var(--sun)}
+.col p{font-size:18px;margin:14px 0 20px}
+@media(max-width:700px){.col .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band col" id="color"><div class="w">
+<div><h2>דף צביעה לגזירה</h2><p>דף A4 שמחולק לארבעה כרטיסים: סתיו, חורף, אביב וקיץ. גוזרים לאורך הקו המקווקו, ואפשר גם לשחק: לסדר את העונות לפי הסדר. בכל כרטיס יש קוד לסריקה שפותח את השיר והמשחק, כך שאפשר להמשיך גם בבית.</p>
+<div class="row"><a class="btn" id="dl" href="coloring-4.pdf" target="_blank" rel="noopener">ארבעה כרטיסים בדף</a><a class="btn b" href="coloring.pdf" target="_blank" rel="noopener">ציור אחד גדול</a></div><p id="how">הקובץ נפתח מוכן להדפסה בגודל A4. בחלון ההדפסה בוחרים ״גודל בפועל״ או 100%.</p></div>
+<img class="pg" src="coloring-4.png" alt="ארבעה כרטיסי צביעה לגזירה עם ארבע תמונות: סתיו, חורף, אביב וקיץ" width="1588" height="2246">
+</div></section>
+<style>
+.wd{background:#ffe27a}
+#ly{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(20px,5vw,64px);margin-top:26px}
+#ly h3{color:#b8246a;margin-bottom:8px}
+#ly .l{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:7px 0;border-top:2px solid #f2c93a;align-items:baseline}
+#ly b{font:600 20px/1.5 Rubik,Arial,sans-serif}#ly span{font-size:16px}
+@media(max-width:820px){#ly{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wd" id="words"><div class="w"><h2>מילים ותנועות</h2><p style="margin-top:10px;font-size:18px">ליד כל שורה יש תנועה פשוטה שגם הקטנים יכולים לעשות.</p><div id="ly"></div></div></section>
+<style>
+.gan{background:#1d5fa8;color:#fff}.gan :focus-visible{outline-color:var(--sun)}
+.gan .hd{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:end}
+.gan .hd img{max-height:300px;margin:0 auto -4px}
+.gan .in{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(20px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px clamp(20px,4vw,52px)}
+.gan ol,.gan ul{margin:12px 0 0;padding:0;padding-inline-start:24px}.gan li{margin:9px 0}.gan li::marker{color:var(--pink);font-weight:700}
+@media(max-width:760px){.gan .in{grid-template-columns:minmax(0,1fr)}.gan .hd{grid-template-columns:minmax(0,1fr) 96px}}
+</style>
+<section class="band gan" id="gan"><div class="w">
+<div class="hd"><div style="padding-bottom:22px"><h2>מפגש על עונות השנה, בעשרים דקות</h2><p style="margin-top:12px;font-size:18px">המסר של השיר: בכל עונה יש רגע לא נוח וגם משהו שכיף לחכות לו.</p></div><img src="teacher.webp" alt="הגננת"></div>
+<div class="in"><div><h3>מהלך המפגש</h3><ol><li><b>פותחים בחלון.</b> מסתכלים החוצה ושואלים: איך מזג האוויר היום? מה לבשנו הבוקר?</li><li><b>שומעים את השיר פעם אחת</b> ומקשיבים: איזו עונה הגיעה עכשיו?</li><li><b>ממיינים חפצים.</b> מכינים קופסה עם צעיף, משקפי שמש, עלה יבש ופרח, וכל ילד מניח חפץ ליד העונה שלו.</li><li><b>פותרים את החידות מהשיר.</b> הגננת שואלת ״שוקו חם?״ והילדים עונים ״חורף!״</li><li><b>צובעים את ארבע העונות</b> ולוקחים את הדף הביתה.</li></ol></div>
+<div><h3>שאלות לשיחה</h3><ul><li>באיזו עונה אנחנו עכשיו? איך יודעים?</li><li>מה אתם הכי אוהבים לעשות בחורף? ובקיץ?</li><li>מה קורה לעץ בכל עונה?</li></ul>
+<h3 style="margin-top:24px">רעיון להמשך: העץ שלנו</h3><p style="margin-top:8px">בוחרים עץ אחד ליד הגן ומצלמים אותו פעם בחודש, תמיד מאותו מקום. תולים את התמונות בשורה, והילדים רואים בעצמם איך השנה מתחלפת.</p></div></div>
+</div></section>
+<style>
+.mo{background:linear-gradient(#bfe8ff,#eaf8ff)}
+.mo .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0 30px}
+.mo .g img{border-radius:20px;border:5px solid #fff;margin-bottom:10px}
+.mo .g h3{margin-bottom:4px}.mo .g .k{display:flex;flex-wrap:wrap;gap:0 18px}.mo .g .k a{color:#a81560;font-weight:600;line-height:44px}
+footer{background:var(--ink);color:#fff;padding:24px max(5vw,16px)}footer .w{display:flex;gap:18px;align-items:center}
+</style>
+<section class="band mo"><div class="w"><h2>עוד שירים של סאני</h2><div class="g"><div><a href="https://www.youtube.com/watch?v=p11mwvJL4NI" aria-label="לצפייה בשיר טו טו טו בשבט"><img src="tu.jpg" alt="" width="800" height="450"></a><h3>טו טו טו בשבט</h3><div class="k"><a href="https://www.youtube.com/watch?v=p11mwvJL4NI">לצפייה בשיר</a><a href="../tu-bishvat/index.html">למשחק ולדף הצביעה</a></div></div><div><a href="https://www.youtube.com/watch?v=Ok6mcR5A2GU" aria-label="לצפייה בשיר זה הגוף שלי"><img src="body.jpg" alt="" width="800" height="450"></a><h3>זה הגוף שלי</h3><div class="k"><a href="https://www.youtube.com/watch?v=Ok6mcR5A2GU">לצפייה בשיר</a><a href="../body/index.html">למשחק ולדף הצביעה</a></div></div></div>
+<div class="row"><a class="btn" href="https://www.youtube.com/@sunny.kids.babies">לערוץ ביוטיוב</a><a class="btn b" href="https://whatsapp.com/channel/0029VbDvjQq9WtCB84VzO639">לערוץ הוואטסאפ</a></div></div></section>
+<footer><div class="w"><img src="logo.webp" alt="" width="70" height="66"><p>אין כאן פרסומות, אין הרשמה, ולא מבקשים שום פרט מילדים. הקישורים לסרטונים נפתחים ביוטיוב, ומומלץ לצפות יחד.</p></div></footer>
+<script>
+{
+const LEN={"a0": 3560, "a1": 4305, "a2": 4330, "a3": 3765, "b0": 4050, "b1": 4115, "b2": 4350, "b3": 4370, "ask": 4090, "q0": 1620, "q1": 1620, "q2": 1515, "q3": 1565, "r0": 580, "r1": 555, "r2": 550, "r3": 1185, "party": 12455},DLNAME="sunny-seasons.png";
+const L=[["פתיחה", [["בּוֹאוּ נְטַיֵּל בְּכָל הַשָּׁנָה,", "צועדים במקום"], ["וְנִרְאֶה מָה יֵשׁ בְּכָל עוֹנָה!", "יד מעל העיניים"]]], ["פזמון", [["מְחַיְּכִים, מְחַיְּכִים, מְחַיְּכִים,", "שלושה חיוכים, כל פעם גדול יותר"], ["כָּל הַשָּׁנָה יֵשׁ דְּבָרִים טוֹבִים!", "עושים עיגול גדול בידיים"], ["קוֹפְצִים לְמַעְלָה: יֵשׁ, יֵשׁ, יֵשׁ!", "שלוש קפיצות"], ["בְּכָל עוֹנָה יֵשׁ מַשֶּׁהוּ שֶׁמְּרַגֵּשׁ!", "ידיים על הלב"]]], ["סתיו", [["בַּסְּתָו נוֹשֶׁבֶת רוּחַ פִּתְאוֹם,", "נושפים"], ["וְהַכּוֹבַע עָף לִי, אוֹי, אֵיזֶה יוֹם!", "ידיים על הראש"], ["אֲבָל עָלִים צִבְעוֹנִיִּים נוֹפְלִים,", "אצבעות יורדות כמו עלים"], ["קוֹפְצִים בָּעֲרֵמָה וּמִתְגַּלְגְּלִים!", "קופצים ומסתובבים"]]], ["חורף", [["בַּחֹרֶף קַר, כֻּלָּם רוֹעֲדִים,", "רועדים מקור"], ["גֶּשֶׁם בַּחוּץ, בַּבַּיִת נִשְׁאָרִים.", "מתופפים כמו גשם"], ["אֲבָל שׁוֹתִים שׁוֹקוֹ חַם וּמָתוֹק,", "שותים מכוס דמיונית"], ["מִתְכַּרְבְּלִים בִּשְׂמִיכָה, צוֹחֲקִים צְחוֹק!", "מחבקים את עצמנו"]]], ["אביב", [["בָּאָבִיב הָאַף מְדַגְדֵּג: אַפְּצִ'י!", "מתעטשים"], ["דְּבוֹרָה מְזַמְזֶמֶת: זוּזִי, זוּזִי!", "מזמזמים"], ["אֲבָל הַכֹּל פּוֹרֵחַ, צָהֹב וְאָדֹם,", "פותחים אצבעות כמו פרח"], ["וּפַרְפַּר נוֹחֵת לִי עַל הַיָּד: שָׁלוֹם!", "מושיטים יד"]]], ["קיץ", [["בַּקַּיִץ הַשֶּׁמֶשׁ שׂוֹרֶפֶת,", "מנופפים כמו מניפה"], ["וְהַזֵּעָה עַל הַמֵּצַח נוֹטֶפֶת.", "מנגבים את המצח"], ["אֲבָל רָצִים לַיָּם וְקוֹפְצִים לַמַּיִם,", "רצים וקופצים"], ["וּגְלִידָה קָרָה, אַחַת, אוּלַי שְׁתַּיִם!", "אצבע אחת, שתי אצבעות"]]], ["חידות", [["שׁוֹקוֹ חַם?", "עונים יחד: חורף!"], ["גְּלִידָה וְיָם?", "עונים יחד: קיץ!"], ["פֶּרַח פּוֹרֵחַ?", "עונים יחד: אביב!"], ["עָלֶה בָּרוּחַ?", "עונים יחד: סתיו!"]]], ["סיום", [["כָּל עוֹנָה יָפָה בְּדֶרֶךְ מִשֶּׁלָּהּ,", "מסתובבים לאט"], ["אוֹהֲבִים אֶת הַשָּׁנָה, אֶת כֻּלָּהּ!", "חיבוק גדול"]]]];
+const $=i=>document.getElementById(i);
+$('ly').innerHTML=L.map(([h,r])=>`<div><h3>${h}</h3>${r.map(([a,b])=>`<div class="l"><b>${a}</b><span>${b}</span></div>`).join('')}</div>`).join('');
+/* sound: short clips of the song itself */
+const raw={},buf={};let ac,on=true,cur,out,run=0;
+Object.keys(LEN).forEach(n=>raw[n]=fetch(n+".mp3").then(r=>r.ok?r.arrayBuffer():null).catch(()=>null));
+const wake=()=>{try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination);out.gain.value=on?1:0}if(ac.state!=="running")ac.resume()}catch(e){}};
+const load=async n=>{if(!buf[n]){const b=await raw[n];if(b&&ac)buf[n]=await new Promise((y,x)=>{const p=ac.decodeAudioData(b.slice(0),y,x);p&&p.catch&&p.catch(x)})}return buf[n]};
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),hush=()=>{try{cur&&cur.stop()}catch(e){}};
+async function sing(n){const id=run;try{const b=await Promise.race([load(n),wait(1500)]);if(b&&id===run){hush();cur=ac.createBufferSource();cur.buffer=b;cur.connect(out);cur.start()}}catch(e){}await wait(LEN[n]);return id===run}
+function tone(fs,d=.11){if(!ac)return;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g).connect(out);o.start(t);o.stop(t+.3)})}
+const ding=()=>tone([660,880,1175]),bup=()=>tone([330,294],.13);
+const si=()=>{$('snd').innerHTML=`<svg viewBox="0 0 28 28" fill="none" stroke="#1b2a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#1b2a5c" d="M3 10H8L15 4V24L8 18H3Z"/>${on?'<path d="M19 10Q22 14 19 18M22 6Q28 14 22 22"/>':'<path d="M19 10L26 18M26 10L19 18"/>'}</svg>`;$('snd').setAttribute('aria-pressed',on);$('snd').setAttribute('aria-label',on?'קול פועל':'קול כבוי')};
+$('snd').onclick=e=>{e.stopPropagation();on=!on;wake();if(out)out.gain.value=on?1:0;si()};si();
+const cap=t=>$('cap').textContent=t,act=$('act');
+const im=(n,x,y,h,w,c='')=>`<image class="ch ${c}" href="${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const fl=(x,y,r,c='#ff9ccb')=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse cy="${-r}" rx="${r*.66}" ry="${r*.85}" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="${r*.5}" fill="#ffd23e"/></g>`;
+const conf=()=>[...Array(26)].map((_,k)=>`<ellipse class="pt" cx="${k*40}" cy="0" rx="9" ry="13" fill="${['#ff9ccb','#ffd23e','#fff','#5fc7f5'][k%4]}" style="animation-delay:-${(k*.77%3.4).toFixed(2)}s"/>`).join('');
+const PLAY='<svg viewBox="0 0 100 100"><path d="M34 20L82 50L34 80Z" fill="#1b2a5c" stroke="#1b2a5c" stroke-width="10" stroke-linejoin="round"/></svg>',AGAIN='<svg viewBox="0 0 100 100"><path d="M78 34A34 34 0 1 0 84 56" fill="none" stroke="#1b2a5c" stroke-width="12" stroke-linecap="round"/><path d="M84 12V40H56Z" fill="#1b2a5c"/></svg>';
+
+/* four seasons */
+const leafP='M0 0C9 -13 24 -11 30 0C24 11 9 13 0 0Z';
+const tree=(c1,c2,x)=>`<path d="M700 470C726 430 728 350 716 270H764C754 350 756 430 782 470Z" fill="#8a5227"/>${c1?`<path d="M640 300C566 296 560 214 616 192C594 116 676 76 730 110C784 60 876 106 858 180C918 206 900 292 834 298C796 338 680 340 640 300Z" fill="${c1}"/><path d="M644 280C592 274 592 218 638 206C622 142 690 108 736 138C776 104 838 130 832 184C846 220 812 252 772 238C742 286 676 296 644 280Z" fill="${c2}"/>`:`<path d="M728 290Q700 210 620 180M740 290V110M752 290Q780 210 862 170M664 200L654 140M810 196L812 130M740 190L700 140M740 210L782 150" stroke="#8a5227" stroke-width="15" stroke-linecap="round" fill="none"/>`}${x||''}`;
+const cloud=(x,y,k,c)=>`<path transform="translate(${x} ${y}) scale(${k})" fill="${c}" d="M0 60a34 34 0 0 1 62 -18a40 40 0 0 1 72 18a24 24 0 0 1 0 48H10a24 24 0 0 1 -10 -48Z"/>`;
+const sun=(x,y)=>`<g transform="translate(${x} ${y})">${[...Array(12)].map((_,i)=>`<path d="M0 -60V-82" stroke="#ffc01f" stroke-width="12" stroke-linecap="round" transform="rotate(${i*30})"/>`).join('')}<circle r="50" fill="#ffd23e"/><circle cx="-16" cy="-7" r="5" fill="#6b3a00"/><circle cx="16" cy="-7" r="5" fill="#6b3a00"/><path d="M-19 9Q0 32 19 9" stroke="#6b3a00" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+const hill=(a,b)=>`<path d="M0 430Q230 340 480 410T1000 380V640H0Z" fill="${a}"/><path d="M0 490Q300 420 560 460T1000 450V640H0Z" fill="${b}"/>`;
+const sky=c=>`<rect y="-400" width="1000" height="1040" fill="${c}"/>`;
+const LC=['#e8552d','#f59a23','#ffd23e','#c93a2b'];
+const SC=[
+()=>sky('#ffdfae')+cloud(90,100,1.2,'#fff6e6')+hill('#f2c76a','#dca243')+tree('#d9661f','#f59a23')+[...Array(9)].map((_,i)=>`<path d="${leafP}" fill="${LC[i%4]}" transform="translate(${60+i*108} ${560+i%3*24}) rotate(${i*47})"/>`).join('')+[...Array(14)].map((_,i)=>`<g transform="translate(${i*76} 0)"><path class="lf" d="${leafP}" fill="${LC[i%4]}" style="animation-delay:-${(i*1.37%5).toFixed(2)}s"/></g>`).join(''),
+()=>sky('#a9bdd4')+cloud(60,70,1.7,'#e9eff6')+cloud(420,40,1.5,'#d3deea')+cloud(720,60,1.4,'#e9eff6')+hill('#a5bd9c','#86a57c')+tree()+`<ellipse cx="250" cy="600" rx="120" ry="20" fill="#7fb2df"/><ellipse cx="820" cy="570" rx="90" ry="15" fill="#7fb2df"/>`+[...Array(22)].map((_,i)=>`<g transform="translate(${20+i*46} ${i%4*40})"><path class="rn" d="M0 0C9 13 7 22 0 22S-9 13 0 0Z" fill="#3f8fdb" style="animation-delay:-${(i*.23%.8).toFixed(2)}s"/></g>`).join(''),
+()=>sky('#9fdcff')+sun(150,130)+cloud(300,90,1,'#fff')+hill('#b9ec92','#74cc55')+tree('#4aa83f','#7bd05f',[[640,190],[700,140],[770,150],[830,210],[680,240],[760,260],[820,270],[730,200]].map(([x,y],i)=>fl(x,y,13,i%2?'#ffd3e8':'#ff9ccb')).join(''))+[[60,560],[160,600],[270,545],[330,610],[650,600],[720,545],[860,600],[940,550]].map(([x,y],i)=>fl(x,y,14,['#ff5a5a','#ffb300','#ff9ccb'][i%3])).join('')+`<g transform="translate(345 250)"><g class="bf"><path d="M0 0C-50 -56 -80 0 -8 12C-56 26 -34 68 0 22C34 68 56 26 8 12C80 0 50 -56 0 0Z" fill="#ff7a2e"/><path d="M0 -8V30" stroke="#6b3a00" stroke-width="6" stroke-linecap="round"/></g></g>`,
+()=>sky('#6fd0ff')+sun(180,130)+`<rect y="330" width="1000" height="150" fill="#1fa3e0"/><path d="M0 380q31 -18 62 0t62 0t62 0t62 0t62 0t62 0t62 0t62 0t62 0t62 0t62 0t62 0t62 0t62 0t62 0t62 0" fill="none" stroke="#8fe0ff" stroke-width="8"/><path d="M0 460Q250 430 500 456T1000 440V640H0Z" fill="#ffe09a"/><path d="M0 460Q250 430 500 456T1000 440V452Q750 440 500 470T0 474Z" fill="#fff"/><path d="M752 560L736 200H750L768 560Z" fill="#fff"/><path d="M590 270C606 130 860 110 900 250Q866 216 822 256Q782 220 742 262Q704 226 664 268Q628 236 590 270Z" fill="#ff5a6e"/><path d="M664 268C670 190 700 150 742 146C710 170 700 220 704 244ZM822 256C822 190 790 150 742 146C776 170 782 210 782 236Z" fill="#fff"/>`];
+/* what Sunny puts on, in his own 388x900 space */
+const bean=(c,d)=>`<path d="M62 130C40 -40 340 -60 332 130Q196 60 62 130Z" fill="${c}"/><path d="M120 -2Q104 50 112 92M196 -32V70M274 -6Q290 50 282 90" stroke="${d}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M48 138Q194 52 344 136L336 92Q196 14 56 96Z" fill="${d}" stroke="${d}" stroke-width="14" stroke-linejoin="round"/><circle cx="196" cy="-46" r="34" fill="${d}"/><circle cx="188" cy="-54" r="14" fill="#fff" opacity=".35"/>`;
+const scarf=`<path d="M226 350L276 520L222 536L188 366Z" fill="#c22a3a"/><path d="M205 430L250 418M216 474L262 460" stroke="#fff" stroke-width="13"/><path d="M224 536l5 22m10 -26l6 22m9 -27l7 22m8 -27l7 22" stroke="#c22a3a" stroke-width="8"/><path d="M106 324Q190 384 276 330L286 372Q190 432 96 366Z" fill="#e63e4e" stroke="#e63e4e" stroke-width="12" stroke-linejoin="round"/><path d="M140 346L130 388M186 362V404M234 350L244 392" stroke="#fff" stroke-width="13"/>`;
+const wreath=[[44,150],[78,112],[116,84],[156,70],[198,66],[240,74],[280,92],[316,122],[344,162]].map(([x,y],i)=>`<path d="M-26 6Q0 -26 26 6Q0 22 -26 6Z" fill="#4aa83f" transform="translate(${x} ${y+12})"/>`+fl(x,y,14,['#ff5a5a','#fff','#ff9ccb','#ffb300'][i%4])).join('');
+const shades=`<path d="M62 196L98 200M280 232L306 250" stroke="#e63e8c" stroke-width="10" stroke-linecap="round"/><g transform="rotate(11 189 223)"><rect x="94" y="184" width="86" height="72" rx="30" fill="#26305e" stroke="#e63e8c" stroke-width="10"/><rect x="198" y="184" width="86" height="72" rx="30" fill="#26305e" stroke="#e63e8c" stroke-width="10"/><path d="M180 208Q189 200 198 208" stroke="#e63e8c" stroke-width="10" fill="none"/><path d="M112 236L138 200M216 236L242 200" stroke="#fff" stroke-width="9" opacity=".5" stroke-linecap="round"/></g>`;
+const cup=`<path d="M-8 -66q-12 -16 0 -30t0 -30M20 -66q-12 -16 0 -30t0 -30" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M42 -34C84 -40 84 26 38 22" fill="none" stroke="#e63e4e" stroke-width="13"/><path d="M-42 -52H48L40 40Q38 52 26 52H-20Q-32 52 -34 40Z" fill="#e63e4e"/><ellipse cx="3" cy="-52" rx="45" ry="13" fill="#7a431d"/><circle cx="-8" cy="-55" r="8" fill="#fff"/><circle cx="14" cy="-52" r="7" fill="#ffd3e8"/>`;
+const ice=(a,b)=>`<path d="M-30 -30L0 60L30 -30Z" fill="#e6a24c"/><path d="M-20 -30L8 34M0 -30L16 14M20 -30L-8 34M0 -30L-16 14" stroke="#b9782a" stroke-width="4"/><circle cy="-46" r="35" fill="${a}"/><circle cy="-88" r="28" fill="${b}"/><circle cx="4" cy="-118" r="9" fill="#e63e4e"/>`;
+const v=(b,s)=>`<svg viewBox="${b}" aria-hidden="true">${s}</svg>`;
+const IT={hat:['כובע צמר',v('30 -90 330 250',bean('#ff8a1e','#d95d0c'))],scarf:['צעיף',v('70 300 240 270',scarf)],wreath:['זר פרחים',v('10 40 370 160',wreath)],shades:['משקפי שמש',v('50 150 270 150',shades)],ice:['גלידה',v('-60 -135 120 205',ice('#ff9ccb','#fff0c2'))],boot:['מגף גשם',v('0 0 100 100','<path d="M28 8H62V58Q90 62 92 84V92H28Z" fill="#ffd23e"/><path d="M28 8H62V22H28Z" fill="#e8a800"/><path d="M28 84H92V94H28Z" fill="#c98a00"/>')]};
+const S=[["autumn","הַסְּתָו","סְתָו","בַּסְּתָו נוֹשֶׁבֶת רוּחַ פִּתְאוֹם","וְהַכּוֹבַע עָף לִי, אוֹי, אֵיזֶה יוֹם!","hat",["ice","hat","shades"]],["winter","הַחֹרֶף","חֹרֶף","בַּחֹרֶף קַר, כֻּלָּם רוֹעֲדִים","אֲבָל שׁוֹתִים שׁוֹקוֹ חַם וּמָתוֹק","scarf",["scarf","shades","ice"]],["spring","הָאָבִיב","אָבִיב","בָּאָבִיב הָאַף מְדַגְדֵּג: אַפְּצִ'י!","אֲבָל הַכֹּל פּוֹרֵחַ, צָהֹב וְאָדֹם","wreath",["boot","scarf","wreath"]],["summer","הַקַּיִץ","קַיִץ","בַּקַּיִץ הַשֶּׁמֶשׁ שׂוֹרֶפֶת","וּגְלִידָה קָרָה, אַחַת, אוּלַי שְׁתַּיִם!","shades",["scarf","shades","hat"]]];
+$('sc').innerHTML=SC.map((f,i)=>`<g class="bg" id="b${i}">${f()}</g>`).join('')+im('romi',150,250,240,106)+im('koala',610,340,150,132,'o')+im('hedgehog',850,330,150,112)+im('bunny',290,300,196,90,'o')+`<ellipse cx="500" cy="484" rx="76" ry="10" opacity=".22"/>
+<g class="ch"><g transform="translate(422 128) scale(.4)"><image href="sunny.webp" width="388" height="900"/><g class="ac" id="a0">${bean('#ff8a1e','#d95d0c')}</g><g class="ac" id="a1">${scarf}</g><g class="ac" id="a2">${wreath}</g><g class="ac" id="a3">${shades}</g><g transform="translate(352 560)"><g class="ac" id="t1">${cup}</g></g><g transform="translate(30 560)"><g class="ac" id="t3">${ice('#ff9ccb','#fff0c2')}</g></g><g transform="translate(352 560)"><g class="ac" id="t4">${ice('#8a4a1d','#8fe0c0')}</g></g></g></g><g id="pt"></g>`;
+const bg=i=>SC.forEach((_,k)=>$('b'+k).classList.toggle('on',k===i)),bare=()=>document.querySelectorAll('.ac').forEach(a=>a.classList.remove('on','fly'));
+let st=0,busy=true,hid;const pick=$('pick'),quiz=$('quiz');
+const nudge=(box,ok,snd)=>{clearTimeout(hid);const id=run,s=st;hid=setTimeout(()=>{if(id!==run||s!==st||busy)return;box.querySelector(`[data-k="${ok}"]`).classList.add('hint');if(snd)sing(snd);nudge(box,ok,snd)},5500)};
+async function season(){const id=run,s=S[st];bare();bg(st);cap(s[3]);if(!await sing('a'+st)||id!==run)return;cap(`מָה מַתְאִים לְ${s[1]}?`.replace('לְהַסְּתָו','לַסְּתָו').replace('לְהַחֹרֶף','לַחֹרֶף').replace('לְהָאָבִיב','לָאָבִיב').replace('לְהַקַּיִץ','לַקַּיִץ'));
+pick.innerHTML=s[6].map(k=>`<button class="it" type="button" data-k="${k}" aria-label="${IT[k][0]}">${IT[k][1]}</button>`).join('');pick.hidden=false;busy=false;nudge(pick,s[5])}
+pick.onclick=async e=>{const b=e.target.closest('.it');if(!b||busy)return;wake();const s=S[st],id=run;
+if(b.dataset.k!==s[5]){bup();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');cap("נַסּוּ עוֹד פַּעַם");pick.querySelector(`[data-k="${s[5]}"]`).classList.add('hint');return}
+busy=true;clearTimeout(hid);b.classList.remove('hint');b.classList.add('yes');ding();$('a'+st).classList.add('on');await wait(900);if(id!==run)return;pick.hidden=true;cap(s[4]);
+if(st===0)setTimeout(()=>id===run&&$('a0').classList.add('fly'),900);if(st===1)$('t1').classList.add('on');if(st===3){setTimeout(()=>id===run&&$('t3').classList.add('on'),1500);setTimeout(()=>id===run&&$('t4').classList.add('on'),3000)}
+if(!await sing('b'+st))return;await wait(300);if(id!==run)return;if(st<3){st++;season()}else riddles()};
+/* the riddles of the song */
+const lone=(c,x='')=>v('0 0 100 100',x||c),R=[[1,"שׁוֹקוֹ חַם?",v('-60 -130 150 200',cup.replace(/stroke="#fff" stroke-width="9"/,'stroke="#b9c6d8" stroke-width="9"'))],[3,"גְּלִידָה וְיָם?",v('-90 -135 180 215','<path d="M-90 30q22 -16 45 0t45 0t45 0t45 0V80H-90Z" fill="#1fa3e0"/>'+ice('#ff9ccb','#fff0c2'))],[2,"פֶּרַח פּוֹרֵחַ?",v('-60 -56 120 150','<path d="M0 10V90" stroke="#4aa83f" stroke-width="9"/><path d="M0 66Q32 34 46 56Q30 80 0 66Z" fill="#5fc24c"/>'+fl(0,0,26,'#ff5a8f'))],[0,"עָלֶה בָּרוּחַ?",v('-14 -40 120 90',`<path d="${leafP}" transform="rotate(-24) scale(2.4)" fill="#e8552d"/><path d="M4 -2L58 -26" stroke="#a83418" stroke-width="4" stroke-linecap="round"/><path d="M10 34H70q14 -2 10 -13t-14 -3M30 46H96" stroke="#7fa9d6" stroke-width="5" fill="none" stroke-linecap="round"/>`)]];
+$('win').innerHTML=[0,1,2,3].map(i=>`<button class="wn" type="button" data-k="${i}" aria-label="${S[i][2]}"><svg viewBox="520 75 420 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[i]()}</svg><b>${S[i][2]}</b></button>`).join('');
+async function riddles(){const id=run;st=0;busy=true;$('rid').innerHTML=v('0 0 100 100','<path d="M32 36Q32 14 52 14T72 36Q72 48 52 58V68" fill="none" stroke="#7a4fc0" stroke-width="13" stroke-linecap="round"/><circle cx="52" cy="88" r="8" fill="#7a4fc0"/>');quiz.hidden=false;cap("אֲנִי שׁוֹאֶלֶת, אַתֶּם עוֹנִים");if(!await sing('ask')||id!==run)return;riddle()}
+async function riddle(){$('win').querySelectorAll('.wn').forEach(w=>w.classList.remove('yes','no','hint'));$('rid').innerHTML=R[st][2];cap(R[st][1]);busy=false;nudge($('win'),R[st][0],'q'+st);await sing('q'+st)}
+$('win').onclick=async e=>{const b=e.target.closest('.wn');if(!b||busy)return;wake();const id=run,ok=R[st][0];
+if(+b.dataset.k!==ok){bup();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('win').querySelector(`[data-k="${ok}"]`).classList.add('hint');return}
+busy=true;clearTimeout(hid);hush();b.classList.remove('hint');b.classList.add('yes');cap(S[ok][2]+"!");if(!await sing('r'+st))return;ding();await wait(1000);if(id!==run)return;if(st<3){st++;riddle()}else party()};
+async function party(){const id=run;quiz.hidden=true;bare();cap("מְחַיְּכִים, מְחַיְּכִים, מְחַיְּכִים!");$('stage').classList.add('dance');$('pt').innerHTML=conf();[0,1,2,3].forEach(i=>setTimeout(()=>{if(id!==run)return;bg(i);bare();$('a'+i).classList.add('on')},i*3100));if(!await sing('party'))return;
+$('stage').classList.remove('dance');$('pt').innerHTML='';cap("עוֹד פַּעַם?");act.innerHTML=AGAIN;act.setAttribute('aria-label','לשחק שוב');act.hidden=false}
+act.onclick=()=>{wake();run++;act.hidden=true;st=0;busy=true;season()};
+bg(2);act.innerHTML=PLAY;
+
+}
+</script>
+</body>
+</html>

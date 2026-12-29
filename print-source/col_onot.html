@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Fr;src:url(Fredoka-700.ttf)}
+@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}
+body{margin:0;width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;font-family:Fr;color:#111}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.foot{position:absolute;bottom:9mm;right:12mm;left:12mm;height:29mm;display:flex;align-items:center;gap:6mm;padding-top:4mm}
+.foot img{height:25mm}.foot b{font-size:19pt;display:block}.foot span{font-size:13.5pt}.foot div{flex:1}
+</style></head><body><svg viewBox="0 0 2100 2970" fill="#fff" stroke="#111" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" id="s"></svg>
+<div class="foot"><img src="qr_onot.png"><div><b>סורקים ושרים עם סאני!</b><span>עונות השנה: השיר והמשחק באתר sunny-tv.co.il</span></div><img src="logo.webp"></div><script>
+const s=document.getElementById('s');
+const fl=(x,y,r,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="${-r}" rx="${r*.62}" ry="${r*.8}" transform="rotate(${a})"/>`).join('')}<circle r="${r*.45}"/></g>`;
+const leaf=(x,y,l,a)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0C${l*.3} ${-l*.42} ${l*.8} ${-l*.36} ${l} 0C${l*.8} ${l*.36} ${l*.3} ${l*.42} 0 0ZM${l*.12} 0H${l*.72}"/>`;
+const smile=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><g fill="#111" stroke="none"><circle cx="-38" cy="-14" r="13"/><circle cx="38" cy="-14" r="13"/></g><path fill="none" d="M-44 22Q0 72 44 22"/></g>`;
+const rays=(x,y,a,b,n)=>[...Array(n)].map((_,i)=>{const t=i/n*6.283;return `<path d="M${x+Math.cos(t)*a} ${y+Math.sin(t)*a}L${x+Math.cos(t)*b} ${y+Math.sin(t)*b}"/>`}).join('');
+// fruit
+const apricot=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="82"/><path fill="none" d="M4 -80Q-46 0 6 80"/>${leaf(6,-82,80,-30)}</g>`;
+const plum=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="70" ry="88"/><path fill="none" d="M0 -86Q36 0 0 86M0 -86V-122"/></g>`;
+const date=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-48" y="-84" width="96" height="172" rx="48"/><path fill="none" d="M-18 -50V46M16 -40V54M0 -84V-118"/></g>`;
+const fig=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 -112C16 -70 84 -32 84 30C84 78 46 98 0 98S-84 78 -84 30C-84 -32 -16 -70 0 -112Z"/><path fill="none" d="M-34 -14Q-56 30 -36 70M34 -14Q56 30 36 70M0 -46V72"/></g>`;
+
+const T=(t,y,z)=>`<g font-family="Fr" font-size="${z}" text-anchor="middle" stroke-width="24" style="paint-order:stroke"><text x="1050" y="${y}" direction="rtl" style="letter-spacing:8px">${t}</text></g>`;
+
+const tree=(x,y,f)=>`<path d="M${x-70} ${y}C${x-20} ${y-80} ${x-20} ${y-200} ${x-34} ${y-330}H${x+34}C${x+20} ${y-200} ${x+20} ${y-80} ${x+70} ${y}Z"/>`+(f?`<path d="M${x-150} ${y-280}C${x-270} ${y-290} ${x-270} ${y-430} ${x-180} ${y-460}C${x-210} ${y-580} ${x-70} ${y-640} ${x} ${y-570}C${x+70} ${y-640} ${x+210} ${y-580} ${x+180} ${y-460}C${x+270} ${y-430} ${x+270} ${y-290} ${x+150} ${y-280}C${x+100} ${y-210} ${x-100} ${y-210} ${x-150} ${y-280}Z"/>`:`<path fill="none" d="M${x-20} ${y-310}Q${x-60} ${y-420} ${x-170} ${y-470}M${x} ${y-320}V${y-590}M${x+20} ${y-310}Q${x+70} ${y-420} ${x+170} ${y-490}M${x-96} ${y-436}L${x-110} ${y-540}M${x+100} ${y-432}L${x+100} ${y-560}M${x} ${y-450}L${x-54} ${y-530}M${x} ${y-420}L${x+50} ${y-510}"/>`);
+const lf=(x,y,a)=>leaf(x,y,86,a);
+const drop=(x,y)=>`<path d="M${x} ${y}C${x+40} ${y+56} ${x+30} ${y+90} ${x} ${y+90}S${x-40} ${y+56} ${x} ${y}Z"/>`;
+const cloud=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" stroke-width="${11/k}" d="M60 150C-10 150 -10 60 56 58C60 -20 180 -30 206 30C270 0 330 50 300 100C330 130 300 150 280 150Z"/>`;
+const nm=(t,x,y)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Fr" font-size="130" stroke-width="18" style="paint-order:stroke" direction="rtl">${t}</text>`;
+const pn=(x,y)=>`<rect x="${x}" y="${y}" width="940" height="1010" rx="50"/>`;
+s.innerHTML=T('עונות השנה',290,250)+pn(1080,400)+pn(80,400)+pn(1080,1470)+pn(80,1470)+`
+${nm('סתיו',1550,560)}<path fill="none" d="M1085 1260Q1500 1180 2015 1270"/>${tree(1500,1290,1)}${lf(1440,800,20)}${lf(1530,930,-30)}${lf(1600,790,60)}${lf(1390,950,-60)}${lf(1810,820,40)}${lf(1870,1010,-20)}${lf(1160,900,30)}${lf(1190,1120,-30)}${lf(1720,1290,10)}${lf(1850,1240,-40)}${lf(1200,1330,-10)}
+${nm('חורף',550,560)}<path fill="none" d="M85 1260Q500 1180 1015 1270"/>${tree(330,1290,0)}${cloud(560,640,1.25)}${drop(620,870)}${drop(740,900)}${drop(860,870)}${drop(680,1010)}${drop(800,1040)}${drop(920,1010)}<path d="M600 1310Q760 1250 930 1310Q900 1370 760 1370Q630 1370 600 1310Z"/><path fill="none" d="M690 1312Q760 1290 840 1312"/>
+${nm('אביב',1550,1630)}<path fill="none" d="M1085 2330Q1500 2250 2015 2340"/>${tree(1430,2360,1)}${fl(1330,1990,34)}${fl(1450,1900,34)}${fl(1540,2010,34)}${fl(1420,2070,30)}${fl(1300,1880,28)}${fl(1180,2400,38)}${fl(1640,2400,38)}
+<image href="bunny.png" x="1690" y="1890" width="310" height="520"/><g stroke-width="6">${rays(1843,2254,20,30,8)}<circle cx="1843" cy="2254" r="16"/></g>
+<g transform="translate(1770 1770)"><path d="M0 0C-90 -110 -150 -10 -20 20C-110 50 -70 130 0 40C70 130 110 50 20 20C150 -10 90 -110 0 0Z"/><path d="M0 -20V70M0 -20L-26 -66M0 -20L26 -66"/></g>
+${nm('קיץ',550,1630)}${rays(250,1830,116,160,12)}<circle cx="250" cy="1830" r="94"/>${smile(250,1830,.9)}
+<path fill="none" d="M85 2060Q160 2020 235 2060T385 2060T535 2060T685 2060T835 2060T1012 2060M85 2140Q160 2100 235 2140T385 2140T535 2140T685 2140T835 2140T1012 2140M85 2220Q300 2180 550 2220T1015 2220"/>
+<g transform="translate(720 2420)"><path d="M-14 0V-560H14V0Z"/><path d="M-250 -520C-230 -760 230 -760 250 -520Q190 -570 125 -520Q62 -570 0 -520Q-62 -570 -125 -520Q-190 -570 -250 -520Z"/><path fill="none" d="M0 -700Q-110 -640 -125 -520M0 -700Q110 -640 125 -520"/></g>
+<g transform="translate(330 2300)"><path d="M-82 0L0 160L82 0Z"/><path fill="none" d="M-50 0L28 104M0 0L52 58M50 0L-28 104"/><circle cy="-44" r="88"/><circle cy="-150" r="70"/><circle cy="-226" r="20"/></g>`;
+</script></body></html>

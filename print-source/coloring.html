@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Fr;src:url(Fredoka-700.ttf)}
+@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}
+body{margin:0;width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;font-family:Fr;color:#111}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.foot{position:absolute;bottom:9mm;right:12mm;left:12mm;height:29mm;display:flex;align-items:center;gap:6mm;padding-top:4mm}
+.foot img{height:25mm}.foot b{font-size:19pt;display:block}.foot span{font-size:13.5pt}.foot div{flex:1}
+</style></head><body>
+<svg viewBox="0 0 2100 2970" fill="#fff" stroke="#111" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" id="s"></svg>
+<div class="foot"><img src="qr.png"><div><b>סורקים ושרים עם סאני!</b><span>טו טו טו בשבט: השיר והמשחק באתר sunny-tv.co.il</span></div><img src="logo.webp"></div>
+<script>
+const s=document.getElementById('s');
+const fl=(x,y,r,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="${-r}" rx="${r*.62}" ry="${r*.8}" transform="rotate(${a})"/>`).join('')}<circle r="${r*.45}"/></g>`;
+const leaf=(x,y,l,a)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0C${l*.3} ${-l*.42} ${l*.8} ${-l*.36} ${l} 0C${l*.8} ${l*.36} ${l*.3} ${l*.42} 0 0ZM${l*.12} 0H${l*.72}"/>`;
+const smile=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><g fill="#111" stroke="none"><circle cx="-38" cy="-14" r="13"/><circle cx="38" cy="-14" r="13"/></g><path fill="none" d="M-44 22Q0 72 44 22"/></g>`;
+const rays=(x,y,a,b,n)=>[...Array(n)].map((_,i)=>{const t=i/n*6.283;return `<path d="M${x+Math.cos(t)*a} ${y+Math.sin(t)*a}L${x+Math.cos(t)*b} ${y+Math.sin(t)*b}"/>`}).join('');
+// fruit
+const apricot=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="82"/><path fill="none" d="M4 -80Q-46 0 6 80"/>${leaf(6,-82,80,-30)}</g>`;
+const plum=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="70" ry="88"/><path fill="none" d="M0 -86Q36 0 0 86M0 -86V-122"/></g>`;
+const date=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-48" y="-84" width="96" height="172" rx="48"/><path fill="none" d="M-18 -50V46M16 -40V54M0 -84V-118"/></g>`;
+const fig=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 -112C16 -70 84 -32 84 30C84 78 46 98 0 98S-84 78 -84 30C-84 -32 -16 -70 0 -112Z"/><path fill="none" d="M-34 -14Q-56 30 -36 70M34 -14Q56 30 36 70M0 -46V72"/></g>`;
+s.innerHTML=`
+<g font-family="Fr" font-size="248" text-anchor="middle" stroke-width="24" style="paint-order:stroke"><text x="1050" y="300" direction="rtl" style="letter-spacing:8px">טו טו טו בשבט</text></g>
+${rays(300,620,178,250,14)}<circle cx="300" cy="620" r="150"/>${smile(300,620,1.45)}
+<path d="M-20 2140Q520 1960 1080 2080T2120 2020V2580H-20Z"/>
+<path d="M1190 2190C1270 2080 1290 1840 1240 1560L1500 1540C1440 1840 1470 2080 1580 2190C1500 2170 1470 2230 1390 2200C1310 2230 1270 2170 1190 2190Z"/>
+<path fill="none" d="M1340 2090Q1370 1900 1348 1700M1420 2040Q1404 1900 1420 1800"/>
+<path d="M940 1560C730 1560 660 1330 800 1220C700 1040 830 850 1020 870C1060 650 1330 580 1470 700C1640 590 1880 700 1870 890C2050 960 2060 1200 1930 1280C1980 1450 1830 1600 1670 1550C1580 1680 1400 1660 1340 1580C1230 1680 1010 1680 940 1560Z"/>
+${apricot(1010,1090)}${plum(1300,870)}${fig(1640,960)}${date(1350,1230)}${apricot(1720,1330)}${fig(1040,1400)}${plum(1515,1185)}${date(1510,1440)}${date(1160,905)}
+${fl(1800,1120,34)}${fl(1235,1475,34)}${fl(880,1290,30)}${fl(1470,770,32)}
+<image href="bunny.png" x="230" y="1290" width="672" height="1130"/>
+<g stroke-width="8">${rays(556,2080,46,66,10)}<circle cx="556" cy="2080" r="38"/>${smile(556,2080,.42)}</g>
+${fl(150,2480,42)}${fl(1000,2380,44)}${fl(1890,2150,40)}
+<g transform="translate(1700 2300)"><path fill="none" d="M0 40V-60"/>${leaf(0,-10,120,-38)}${leaf(0,10,120,-142)}<path d="M0 -60C-52 -96 -40 -160 0 -190C40 -160 52 -96 0 -60Z"/><path fill="none" d="M0 -190V-90"/><path d="M-112 40H112L84 222H-84Z"/><path d="M-130 10H130V66H-130Z"/></g>
+<path fill="none" stroke-width="9" d="M560 700q40 -60 80 0q40 -60 80 0M640 560q30 -46 60 0q30 -46 60 0"/>
+`;
+</script></body></html>
