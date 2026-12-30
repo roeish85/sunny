@@ -7,5 +7,5 @@ body{margin:0;background:#fff;font-family:Fr;color:#111}.p{width:210mm;height:29
 .sh *{fill:#111;stroke:#111}
 </style></head><body><script src="lib.js"></script><script src="pages.js"></script><script>
 const q=(location.hash.slice(1)||Object.keys(PG).join()).split(',');
-document.body.insertAdjacentHTML('beforeend',q.map(k=>{const[t,d,f]=PG[k];return `<div class="p"><svg viewBox="0 0 2100 2970" fill="#fff" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${f()}</svg><div class="hd"><b>${t}</b><span>${d}</span></div><div class="ft"><img src="qr.png"><div>שם: ______________________<br>השיר והמשחק: sunny-tv.co.il</div><img class="l" src="logo.webp"></div></div>`}).join(''));
+document.body.insertAdjacentHTML('beforeend',q.map(k=>{const[t,d,f]=PG[k];return `<div class="p"><svg viewBox="0 0 2100 2970" fill="#fff" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${f()}</svg><div class="hd"><b>${t}</b><span>${d}</span></div><div class="ft"><img src="qr.png"><div>שם: ______________________<br>סורקים והשיר נפתח. עוד משחקים: sunny-tv.co.il</div><img class="l" src="logo.webp"></div></div>`}).join(''));
 </script></body></html>
