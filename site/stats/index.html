@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מאיפה הגיעו לסרטונים | סאני</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../logo.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1b2a5c;--sky:#bfe8ff;--sun:#ffd23e;--pink:#d42f7d;--line:#d5e3f0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif}
+h1,h2{font-family:Fredoka,Rubik,sans-serif;line-height:1.15;margin:0;font-weight:700}
+h1{font-size:clamp(26px,5vw,38px)}h2{font-size:25px}p{margin:0}
+header{background:var(--sun);padding:10px max(4vw,16px)}header .w{display:flex;align-items:center;gap:16px}header img{width:62px;height:auto}
+.w{max-width:1000px;margin:auto}main{padding:24px max(4vw,16px) 56px}
+button,input{font:600 17px Rubik,Arial,sans-serif}
+.btn{min-height:44px;padding:6px 18px;border-radius:99px;background:#fff;color:var(--ink);border:2px solid var(--ink);cursor:pointer}
+.btn[aria-pressed=true],.btn.p{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:#fff;border-radius:22px;padding:20px;margin-top:18px}
+.note{background:var(--sun);border-radius:14px;padding:10px 16px;margin-bottom:18px}
+.hd{display:flex;gap:16px;align-items:center;margin-bottom:10px}.hd img{width:136px;height:auto;border-radius:12px}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 6px;border-top:1px solid var(--line);text-align:start;font-weight:400;vertical-align:middle}
+thead th{font-size:15px;border:0}td.n,th.n{width:5.5em;font-variant-numeric:tabular-nums}td.n{font-weight:600;font-size:20px}td.a{text-align:end}
+tfoot th,tfoot td{font-weight:600;border-top:2px solid var(--ink)}
+.qr{display:flex;gap:16px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.qr canvas{width:112px;height:112px;flex:none}
+form{max-width:420px;margin:32px auto 0}form input{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:14px;padding:6px 14px;margin:8px 0 14px}
+#msg{margin-top:12px;font-weight:600}
+:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
+@media(max-width:560px){.card{padding:16px 14px}.hd img{width:104px}td.n,th.n{width:4em}.btn{padding:6px 12px}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="/" aria-label="לאתר סאני"><img src="../logo.webp" alt="סאני" width="62" height="58"></a><h1>מאיפה הגיעו לסרטונים</h1></div></header>
+<main class="w">
+<form id="login" class="card" hidden><label for="pw">סיסמה</label><input id="pw" type="password" autocomplete="current-password" required><button class="btn p">כניסה</button></form>
+<p id="msg" role="status">טוען נתונים…</p>
+<div id="app" hidden>
+<p class="note" id="test" hidden>זו גרסת ניסיון. המספרים כאן נפרדים מהאתר האמיתי, והקישורים להעתקה יעבדו אחרי הפרסום.</p>
+<div class="row" id="range" role="group" aria-label="תקופה"><button class="btn" type="button" data-d="0" aria-pressed="true">מההתחלה</button><button class="btn" type="button" data-d="30" aria-pressed="false">30 ימים</button><button class="btn" type="button" data-d="7" aria-pressed="false">7 ימים</button><button class="btn" type="button" data-d="1" aria-pressed="false">היום</button></div>
+<div id="cards"></div>
+</div>
+</main>
+<script src="qrcode.js"></script>
+<script>
+const SITE="https://sunny-tv.co.il",$=i=>document.getElementById(i);
+let data,days=0;
+const link=(v,s)=>`${SITE}/go/${v.slug}/${s.id}`;
+const say=t=>{$("msg").textContent=t;$("msg").hidden=!t};
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+
+async function load(){
+  let r,b;
+  try{r=await fetch("/api/stats");b=await r.json()}catch{return say("לא הצלחנו לטעון את הנתונים. בדקו את החיבור ורעננו את העמוד.")}
+  if(r.status===401){say("");$("login").hidden=false;$("pw").focus();return}
+  if(b.error==="not-configured")return say("עוד לא הוגדרה סיסמה לעמוד. מוסיפים ב-Netlify משתנה סביבה בשם STATS_PASSWORD ומפרסמים מחדש.");
+  if(!r.ok)return say("משהו השתבש בטעינת הנתונים. נסו לרענן בעוד דקה.");
+  data=b;say("");$("login").hidden=true;$("app").hidden=false;$("test").hidden=b.live;draw();
+}
+$("login").onsubmit=async e=>{e.preventDefault();
+  try{const r=await fetch("/api/stats",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password:$("pw").value})});
+    if(r.ok){$("pw").value="";return load()}
+    say(r.status===401?"הסיסמה לא נכונה.":r.status===429?"יותר מדי ניסיונות. נסו שוב בעוד דקה.":"משהו השתבש. נסו שוב.")
+  }catch{say("אין חיבור. נסו שוב.")}};
+$("range").onclick=e=>{const b=e.target.closest("button");if(!b)return;days=+b.dataset.d;for(const x of $("range").children)x.setAttribute("aria-pressed",x===b);draw()};
+
+const from=()=>{if(!days)return"";const d=new Date(data.today+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-days+1);return d.toISOString().slice(0,10)};
+const count=(v,s)=>{const f=from();return Object.entries(data.counts[v.slug]?.[s.id]??{}).reduce((n,[d,c])=>d>=f?n+c:n,0)};
+
+function table(rows,copy){
+  const sum=rows.reduce((n,r)=>n+r.n,0),pc=n=>sum?Math.round(n/sum*100)+"%":"–";
+  const head=el("tr",{},el("th",{scope:"col",textContent:"מקור"}),el("th",{scope:"col",className:"n",textContent:"לחיצות"}),el("th",{scope:"col",className:"n",textContent:"חלק"}));
+  if(copy)head.append(el("th",{}));
+  const body=rows.map(r=>{const tr=el("tr",{},el("th",{scope:"row",textContent:r.title}),el("td",{className:"n",textContent:r.n.toLocaleString("he")}),el("td",{textContent:pc(r.n)}));
+    if(copy){const td=el("td",{className:"a"});if(r.url){const b=el("button",{type:"button",className:"btn",textContent:"העתקת קישור"});b.setAttribute("aria-label","העתקת קישור: "+r.title);
+      b.onclick=async()=>{try{await navigator.clipboard.writeText(r.url);b.textContent="הועתק";setTimeout(()=>b.textContent="העתקת קישור",1600)}catch{prompt("הקישור להעתקה:",r.url)}};td.append(b)}tr.append(td)}
+    return tr});
+  const foot=el("tr",{},el("th",{scope:"row",textContent:"סך הכול"}),el("td",{className:"n",textContent:sum.toLocaleString("he")}),el("td",{}));if(copy)foot.append(el("td",{}));
+  return el("table",{},el("thead",{},head),el("tbody",{},...body),el("tfoot",{},foot));
+}
+function qr(url){
+  const q=qrcode(0,"M");q.addData(url);q.make();
+  const n=q.getModuleCount(),k=Math.floor(1200/(n+8)),c=el("canvas",{width:k*(n+8),height:k*(n+8)}),x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#000";
+  for(let r=0;r<n;r++)for(let i=0;i<n;i++)if(q.isDark(r,i))x.fillRect((i+4)*k,(r+4)*k,k,k);
+  c.setAttribute("role","img");c.setAttribute("aria-label","קוד QR לסרטון");return c;
+}
+function draw(){
+  const all=el("section",{className:"card"},el("h2",{textContent:"כל הסרטונים יחד"}),table(data.sources.map(s=>({title:s.title,n:data.videos.reduce((n,v)=>n+count(v,s),0)}))));
+  $("cards").replaceChildren(...data.videos.map(v=>{
+    const s=data.sources.find(s=>s.id==="qr"),c=qr(link(v,s)),b=el("button",{type:"button",className:"btn",textContent:"הורדת קוד QR"});
+    b.onclick=()=>el("a",{href:c.toDataURL("image/png"),download:`sunny-qr-${v.slug}.png`}).click();
+    return el("section",{className:"card"},
+      el("div",{className:"hd"},el("img",{src:v.image,alt:""}),el("h2",{textContent:v.title})),
+      table(data.sources.map(s=>({title:s.title,n:count(v,s),url:s.id==="site"?"":link(v,s)})),true),
+      el("div",{className:"qr"},c,el("div",{},el("p",{textContent:"סריקה פותחת את הסרטון ביוטיוב ונספרת."}),b)))}),all);
+}
+load();
+</script>
+</body></html>
