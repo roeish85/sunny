@@ -6,6 +6,7 @@ export const VIDEOS = [
   { slug: "tu-bishvat", youtube: "p11mwvJL4NI", title: "טו טו טו בשבט", image: "/tu-bishvat.jpg" },
   { slug: "body", youtube: "Ok6mcR5A2GU", title: "זה הגוף שלי", image: "/share/body.jpg", imageSize: [2400, 1256] },
   { slug: "seasons", youtube: "SuUSIe-au2c", title: "עונות השנה", image: "/seasons.jpg" },
+  { slug: "color-train", youtube: "zOsipLJQL1s", title: "רכבת הצבעים", image: "/share/color-train.jpg", imageSize: [2400, 1256] },
 ];
 
 // מקורות ההגעה. id הוא החלק האחרון בקישור, תמיד שתי אותיות.
