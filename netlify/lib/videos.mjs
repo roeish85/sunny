@@ -14,6 +14,7 @@ export const SOURCES = [
   { id: "fb", old: "facebook", title: "עמוד הפייסבוק" },
   { id: "qr", title: "סריקת קוד QR" },
   { id: "wa", old: "whatsapp", title: "ערוץ הוואטסאפ" },
+  { id: "sh", title: "יוטיוב Shorts" },
   { id: "st", old: "site", title: "לחיצה באתר" },
   { id: "fr", old: "friends", title: "משפחה וחברים" },
 ];
