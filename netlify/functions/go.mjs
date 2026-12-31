@@ -1,5 +1,5 @@
 // ‎/go/<סרטון>/<מקור> – סופר את הלחיצה ומעביר ליוטיוב.
-import { VIDEOS, SOURCES, youtubeUrl } from "../lib/videos.mjs";
+import { VIDEOS, findSource, youtubeUrl } from "../lib/videos.mjs";
 import { record } from "../lib/clicks.mjs";
 
 // וואטסאפ, פייסבוק וכו' פותחים כל קישור בעצמם כדי להכין תצוגה מקדימה. אלה לא צופים.
@@ -31,7 +31,7 @@ export default async (req, context) => {
   const video = VIDEOS.find((v) => v.slug === slug);
   if (!video) return redirect("/");
 
-  const source = SOURCES.find((s) => s.id === sourceId);
+  const source = findSource(sourceId);
   if (BOT.test(req.headers.get("user-agent") ?? "")) return previewPage(video, url);
 
   const prefetch = /prefetch|prerender/i.test(req.headers.get("sec-purpose") ?? req.headers.get("purpose") ?? "");

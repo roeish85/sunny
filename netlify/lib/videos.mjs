@@ -8,13 +8,16 @@ export const VIDEOS = [
   { slug: "seasons", youtube: "SuUSIe-au2c", title: "עונות השנה", image: "/seasons.jpg" },
 ];
 
-// מקורות ההגעה. id הוא החלק האחרון בקישור.
+// מקורות ההגעה. id הוא החלק האחרון בקישור, תמיד שתי אותיות.
+// old: השם הארוך הקודם. קישורים ישנים שכבר פורסמו ממשיכים לעבוד ונספרים יחד עם החדשים.
 export const SOURCES = [
-  { id: "facebook", title: "עמוד הפייסבוק" },
+  { id: "fb", old: "facebook", title: "עמוד הפייסבוק" },
   { id: "qr", title: "סריקת קוד QR" },
-  { id: "whatsapp", title: "ערוץ הוואטסאפ" },
-  { id: "site", title: "לחיצה באתר" },
-  { id: "friends", title: "משפחה וחברים" },
+  { id: "wa", old: "whatsapp", title: "ערוץ הוואטסאפ" },
+  { id: "st", old: "site", title: "לחיצה באתר" },
+  { id: "fr", old: "friends", title: "משפחה וחברים" },
 ];
+
+export const findSource = (id) => SOURCES.find((s) => s.id === id || (s.old && s.old === id));
 
 export const youtubeUrl = (v) => `https://www.youtube.com/watch?v=${v.youtube}`;

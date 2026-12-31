@@ -94,7 +94,7 @@ function draw(){
     b.onclick=()=>el("a",{href:c.toDataURL("image/png"),download:`sunny-qr-${v.slug}.png`}).click();
     return el("section",{className:"card"},
       el("div",{className:"hd"},el("img",{src:v.image,alt:""}),el("h2",{textContent:v.title})),
-      table(data.sources.map(s=>({title:s.title,n:count(v,s),url:s.id==="site"?"":link(v,s)})),true),
+      table(data.sources.map(s=>({title:s.title,n:count(v,s),url:s.id==="st"?"":link(v,s)})),true),
       el("div",{className:"qr"},c,el("div",{},el("p",{textContent:"סריקה פותחת את הסרטון ביוטיוב ונספרת."}),b)))}),all);
 }
 load();
