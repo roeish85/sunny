@@ -1,4 +1,5 @@
 import { getStore } from "@netlify/blobs";
+import { findSource } from "./videos.mjs";
 
 // גרסאות ניסיון נספרות בנפרד, כדי שבדיקות לא יתערבבו בנתונים האמיתיים.
 const store = (context) =>
@@ -17,7 +18,9 @@ export async function counts(context) {
   const out = {};
   for await (const page of store(context).list({ paginate: true })) {
     for (const { key } of page.blobs) {
-      const [slug, source, date] = key.split("/");
+      const [slug, sourceId, date] = key.split("/");
+      // לחיצות שנשמרו בשם הארוך הקודם מצטרפות לשם הקצר.
+      const source = findSource(sourceId)?.id ?? sourceId;
       const days = ((out[slug] ??= {})[source] ??= {});
       days[date] = (days[date] ?? 0) + 1;
     }

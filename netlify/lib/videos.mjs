@@ -6,15 +6,20 @@ export const VIDEOS = [
   { slug: "tu-bishvat", youtube: "p11mwvJL4NI", title: "טו טו טו בשבט", image: "/tu-bishvat.jpg" },
   { slug: "body", youtube: "Ok6mcR5A2GU", title: "זה הגוף שלי", image: "/share/body.jpg", imageSize: [2400, 1256] },
   { slug: "seasons", youtube: "SuUSIe-au2c", title: "עונות השנה", image: "/seasons.jpg" },
+  { slug: "color-train", youtube: "zOsipLJQL1s", title: "רכבת הצבעים", image: "/share/color-train.jpg", imageSize: [2400, 1256] },
 ];
 
-// מקורות ההגעה. id הוא החלק האחרון בקישור.
+// מקורות ההגעה. id הוא החלק האחרון בקישור, תמיד שתי אותיות.
+// old: השם הארוך הקודם. קישורים ישנים שכבר פורסמו ממשיכים לעבוד ונספרים יחד עם החדשים.
 export const SOURCES = [
-  { id: "facebook", title: "עמוד הפייסבוק" },
+  { id: "fb", old: "facebook", title: "עמוד הפייסבוק" },
   { id: "qr", title: "סריקת קוד QR" },
-  { id: "whatsapp", title: "ערוץ הוואטסאפ" },
-  { id: "site", title: "לחיצה באתר" },
-  { id: "friends", title: "משפחה וחברים" },
+  { id: "wa", old: "whatsapp", title: "ערוץ הוואטסאפ" },
+  { id: "sh", title: "יוטיוב Shorts" },
+  { id: "st", old: "site", title: "לחיצה באתר" },
+  { id: "fr", old: "friends", title: "משפחה וחברים" },
 ];
+
+export const findSource = (id) => SOURCES.find((s) => s.id === id || (s.old && s.old === id));
 
 export const youtubeUrl = (v) => `https://www.youtube.com/watch?v=${v.youtube}`;
