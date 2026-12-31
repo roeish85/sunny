@@ -11,13 +11,14 @@ const redirect = (location) => new Response(null, { status: 302, headers: { ...N
 
 function previewPage(video, url) {
   const image = new URL(video.image, url).href;
+  const [width, height] = video.imageSize ?? [1280, 720];
   const title = `${video.title} 🌞 שיר ילדים | סאני`;
   return new Response(
     `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${title}</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="סאני">
 <meta property="og:title" content="${title}"><meta property="og:description" content="לצפייה בשיר">
 <meta property="og:url" content="${url.origin}${url.pathname}"><meta property="og:image" content="${image}">
-<meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
+<meta property="og:image:width" content="${width}"><meta property="og:image:height" content="${height}">
 <meta name="twitter:card" content="summary_large_image"></head>
 <body><a href="${youtubeUrl(video)}">לצפייה בשיר ${video.title}</a></body></html>`,
     { headers: { ...NO_STORE, "content-type": "text/html; charset=utf-8" } },
