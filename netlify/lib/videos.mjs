@@ -11,19 +11,26 @@ export const VIDEOS = [
   { slug: "subscribe", url: "https://www.youtube.com/@sunny.kids.babies?sub_confirmation=1", title: "הרשמה לערוץ", preview: "הרשמה לערוץ סאני ביוטיוב 🌞", subtitle: "שירים חינוכיים לגן ולבית", image: "/share/home.jpg", imageSize: [2400, 1256] },
 ];
 
-// מקורות ההגעה. id הוא החלק האחרון בקישור, תמיד שתי אותיות.
-// old: השם הארוך הקודם. קישורים ישנים שכבר פורסמו ממשיכים לעבוד ונספרים יחד עם החדשים.
-// only: מקור ששייך רק לקישור אחד, ומוצג בעמוד הנתונים רק אצלו.
+// מקורות ההגעה. id הוא החלק האחרון בקישור, שתי אותיות.
+// path: כשהקישור מחולק לתת-מקור, למשל fb/wn. id הוא השם שנשמר בספירה.
+// old: שמות קודמים. קישורים שכבר פורסמו ממשיכים לעבוד ונספרים יחד עם החדשים.
+// only: מקור ששייך רק לקישור אחד. except: קישור שהמקור לא מוצג אצלו.
 export const SOURCES = [
-  { id: "fb", old: "facebook", title: "פוסטים בפייסבוק" },
-  { id: "bt", title: "הכפתור בראש עמוד הפייסבוק", only: "subscribe" },
+  { id: "fb", old: ["facebook"], title: "פוסטים בפייסבוק", except: "subscribe" },
+  { id: "fb-p", path: "fb/p", old: ["fb", "facebook"], title: "פוסטים בפייסבוק", only: "subscribe" },
+  { id: "fb-wn", path: "fb/wn", old: ["bt"], title: "כפתור ״צפייה עכשיו״ בפייסבוק", only: "subscribe" },
   { id: "qr", title: "סריקת קוד QR" },
-  { id: "wa", old: "whatsapp", title: "ערוץ הוואטסאפ" },
+  { id: "wa", old: ["whatsapp"], title: "ערוץ הוואטסאפ" },
   { id: "sh", title: "יוטיוב Shorts" },
-  { id: "st", old: "site", title: "לחיצה באתר" },
-  { id: "fr", old: "friends", title: "משפחה וחברים" },
+  { id: "st", old: ["site"], title: "לחיצה באתר" },
+  { id: "fr", old: ["friends"], title: "משפחה וחברים" },
 ];
 
-export const findSource = (id) => SOURCES.find((s) => s.id === id || (s.old && s.old === id));
+// name: החלק שאחרי הסרטון בקישור, או השם שנשמר בספירה. תת-מקור לא מוכר נספר במקור הראשי.
+export const findSource = (name = "", slug) => {
+  const mine = SOURCES.filter((s) => (!s.only || s.only === slug) && s.except !== slug);
+  const match = (n) => mine.find((s) => s.id === n || s.path === n || s.old?.includes(n));
+  return match(name) ?? match(name.split("/")[0]);
+};
 
 export const youtubeUrl = (v) => v.url ?? `https://www.youtube.com/watch?v=${v.youtube}`;

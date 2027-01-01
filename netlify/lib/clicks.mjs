@@ -20,7 +20,7 @@ export async function counts(context) {
     for (const { key } of page.blobs) {
       const [slug, sourceId, date] = key.split("/");
       // לחיצות שנשמרו בשם הארוך הקודם מצטרפות לשם הקצר.
-      const source = findSource(sourceId)?.id ?? sourceId;
+      const source = findSource(sourceId, slug)?.id ?? sourceId;
       const days = ((out[slug] ??= {})[source] ??= {});
       days[date] = (days[date] ?? 0) + 1;
     }

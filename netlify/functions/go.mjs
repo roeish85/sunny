@@ -28,11 +28,11 @@ function previewPage(video, url) {
 
 export default async (req, context) => {
   const url = new URL(req.url);
-  const [, , slug, sourceId] = url.pathname.toLowerCase().split("/");
+  const [, , slug, ...rest] = url.pathname.toLowerCase().split("/");
   const video = VIDEOS.find((v) => v.slug === slug);
   if (!video) return redirect("/");
 
-  const source = findSource(sourceId);
+  const source = findSource(rest.filter(Boolean).join("/"), video.slug);
   if (BOT.test(req.headers.get("user-agent") ?? "")) return previewPage(video, url);
 
   const prefetch = /prefetch|prerender/i.test(req.headers.get("sec-purpose") ?? req.headers.get("purpose") ?? "");
