@@ -2,11 +2,13 @@
 // slug: השם באנגלית שמופיע בקישור. לא לשנות אותו אחרי שהקישור פורסם.
 // image: תמונה מתוך site/ שתופיע בתצוגה המקדימה בוואטסאפ ובפייסבוק.
 // imageSize: רוחב וגובה של image, אם הוא לא 1280 על 720. לפייסבוק מתאים יחס של 1.91, כמו 2400 על 1256.
+// url: קישור שלא מוביל לסרטון, כמו הרשמה לערוץ. preview ו-subtitle: שתי השורות בתצוגה המקדימה שלו.
 export const VIDEOS = [
   { slug: "tu-bishvat", youtube: "p11mwvJL4NI", title: "טו טו טו בשבט", image: "/tu-bishvat.jpg" },
   { slug: "body", youtube: "Ok6mcR5A2GU", title: "זה הגוף שלי", image: "/share/body.jpg", imageSize: [2400, 1256] },
   { slug: "seasons", youtube: "SuUSIe-au2c", title: "עונות השנה", image: "/seasons.jpg" },
   { slug: "color-train", youtube: "zOsipLJQL1s", title: "רכבת הצבעים", image: "/share/color-train.jpg", imageSize: [2400, 1256] },
+  { slug: "subscribe", url: "https://www.youtube.com/@sunny.kids.babies?sub_confirmation=1", title: "הרשמה לערוץ", preview: "הרשמה לערוץ סאני ביוטיוב 🌞", subtitle: "שירים חינוכיים לגן ולבית", image: "/share/home.jpg", imageSize: [2400, 1256] },
 ];
 
 // מקורות ההגעה. id הוא החלק האחרון בקישור, תמיד שתי אותיות.
@@ -22,4 +24,4 @@ export const SOURCES = [
 
 export const findSource = (id) => SOURCES.find((s) => s.id === id || (s.old && s.old === id));
 
-export const youtubeUrl = (v) => `https://www.youtube.com/watch?v=${v.youtube}`;
+export const youtubeUrl = (v) => v.url ?? `https://www.youtube.com/watch?v=${v.youtube}`;
