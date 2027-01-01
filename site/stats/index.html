@@ -88,14 +88,14 @@ function qr(url){
   c.setAttribute("role","img");c.setAttribute("aria-label","קוד QR לסרטון");return c;
 }
 function draw(){
-  const all=el("section",{className:"card"},el("h2",{textContent:"כל הסרטונים יחד"}),table(data.sources.map(s=>({title:s.title,n:data.videos.reduce((n,v)=>n+count(v,s),0)}))));
+  const all=el("section",{className:"card"},el("h2",{textContent:"כל הסרטונים יחד"}),table(data.sources.map(s=>({title:s.title,n:data.videos.filter(v=>!v.url).reduce((n,v)=>n+count(v,s),0)}))));
   $("cards").replaceChildren(...data.videos.map(v=>{
     const s=data.sources.find(s=>s.id==="qr"),c=qr(link(v,s)),b=el("button",{type:"button",className:"btn",textContent:"הורדת קוד QR"});
     b.onclick=()=>el("a",{href:c.toDataURL("image/png"),download:`sunny-qr-${v.slug}.png`}).click();
     return el("section",{className:"card"},
       el("div",{className:"hd"},el("img",{src:v.image,alt:""}),el("h2",{textContent:v.title})),
       table(data.sources.map(s=>({title:s.title,n:count(v,s),url:s.id==="st"?"":link(v,s)})),true),
-      el("div",{className:"qr"},c,el("div",{},el("p",{textContent:"סריקה פותחת את הסרטון ביוטיוב ונספרת."}),b)))}),all);
+      el("div",{className:"qr"},c,el("div",{},el("p",{textContent:v.url?"סריקה פותחת את הערוץ ביוטיוב ונספרת.":"סריקה פותחת את הסרטון ביוטיוב ונספרת."}),b)))}),all);
 }
 load();
 </script>
