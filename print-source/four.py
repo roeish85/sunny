@@ -1,8 +1,8 @@
-# בונה את דפי הצביעה. מריצים: python3 print-source/four.py
-import os,re,qrcode,cv2,shutil,subprocess
+# בונה את דפי הצביעה. מריצים: python3 print-source/four.py, או רק שיר אחד: python3 print-source/four.py color-train
+import os,re,sys,qrcode,cv2,shutil,subprocess
 from playwright.sync_api import sync_playwright as P
 B=os.path.dirname(os.path.abspath(__file__));os.chdir(B);S=os.path.dirname(B)+'/site/'
-PG={'tu-bishvat':('coloring.html','qr.png','טו טו טו בשבט','sunny-tu-bishvat-coloring'),'body':('col_guf.html','qr_guf.png','זה הגוף שלי','sunny-body-coloring'),'seasons':('col_onot.html','qr_onot.png','עונות השנה','sunny-seasons-coloring')}
+PG={'tu-bishvat':('coloring.html','qr.png','טו טו טו בשבט','sunny-tu-bishvat-coloring'),'body':('col_guf.html','qr_guf.png','זה הגוף שלי','sunny-body-coloring'),'seasons':('col_onot.html','qr_onot.png','עונות השנה','sunny-seasons-coloring'),'color-train':('col_train.html','qr_train.png','רכבת הצבעים','sunny-color-train-coloring')}
 SEAS=[('סתיו','1080 400'),('חורף','80 400'),('אביב','1080 1470'),('קיץ','80 1470')]
 SC='<svg class="sc {c}" viewBox="-14 -14 60 28"><g fill="none" stroke="#111" stroke-width="3"><circle cx="-5" cy="-7" r="5"/><circle cx="-5" cy="7" r="5"/><path d="M0 -4L40 9M0 4L40 -9" stroke-linecap="round"/></g></svg>'
 CSS='''
@@ -16,6 +16,7 @@ CSS='''
 with P() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--allow-file-access-from-files','--no-sandbox'])
     for k,(f,q,t,out) in PG.items():
+        if sys.argv[1:] and k not in sys.argv[1:]: continue
         url=f'https://sunny-tv.co.il/go/{k}/qr';qrcode.make(url,border=2,box_size=12).save(q)
         h=open(f).read()
         def go(html,name,pdf):
