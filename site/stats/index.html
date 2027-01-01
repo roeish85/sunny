@@ -47,7 +47,7 @@ form{max-width:420px;margin:32px auto 0}form input{width:100%;min-height:50px;bo
 <script>
 const SITE="https://sunny-tv.co.il",$=i=>document.getElementById(i);
 let data,days=0;
-const link=(v,s)=>`${SITE}/go/${v.slug}/${s.id}`;
+const link=(v,s)=>`${SITE}/go/${v.slug}/${s.path??s.id}`;
 const say=t=>{$("msg").textContent=t;$("msg").hidden=!t};
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 
@@ -94,7 +94,7 @@ function draw(){
     b.onclick=()=>el("a",{href:c.toDataURL("image/png"),download:`sunny-qr-${v.slug}.png`}).click();
     return el("section",{className:"card"},
       el("div",{className:"hd"},el("img",{src:v.image,alt:""}),el("h2",{textContent:v.title})),
-      table(data.sources.filter(s=>!s.only||s.only===v.slug).map(s=>({title:s.title,n:count(v,s),url:s.id==="st"?"":link(v,s)})),true),
+      table(data.sources.filter(s=>(!s.only||s.only===v.slug)&&s.except!==v.slug).map(s=>({title:s.title,n:count(v,s),url:s.id==="st"?"":link(v,s)})),true),
       el("div",{className:"qr"},c,el("div",{},el("p",{textContent:v.url?"סריקה פותחת את הערוץ ביוטיוב ונספרת.":"סריקה פותחת את הסרטון ביוטיוב ונספרת."}),b)))}),all);
 }
 load();
