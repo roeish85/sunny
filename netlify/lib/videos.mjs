@@ -13,8 +13,10 @@ export const VIDEOS = [
 
 // מקורות ההגעה. id הוא החלק האחרון בקישור, תמיד שתי אותיות.
 // old: השם הארוך הקודם. קישורים ישנים שכבר פורסמו ממשיכים לעבוד ונספרים יחד עם החדשים.
+// only: מקור ששייך רק לקישור אחד, ומוצג בעמוד הנתונים רק אצלו.
 export const SOURCES = [
-  { id: "fb", old: "facebook", title: "עמוד הפייסבוק" },
+  { id: "fb", old: "facebook", title: "פוסטים בפייסבוק" },
+  { id: "bt", title: "הכפתור בראש עמוד הפייסבוק", only: "subscribe" },
   { id: "qr", title: "סריקת קוד QR" },
   { id: "wa", old: "whatsapp", title: "ערוץ הוואטסאפ" },
   { id: "sh", title: "יוטיוב Shorts" },
